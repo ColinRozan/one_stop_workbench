@@ -1,3 +1,19 @@
 workspace
 output
 tmp
+
+# dependencies
+node_modules/
+venv/
+
+# build output
+dist/
+
+# local env & secrets
+.env
+
+# local editor / agent settings
+.claude/settings.local.json
+
+# logs
+*.log
