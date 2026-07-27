@@ -51,7 +51,9 @@ class OrchestratorSession {
     if (this.proc) return;
     const root = path.resolve(__dirname, "../../..");
     const script = path.join(root, "orchestrator", "orchestrator.py");
-    const python = path.join(root, "orchestrator", "venv", "bin", "python3");
+    // Prefer venv, fallback to system python3
+    const venvPython = path.join(root, "orchestrator", "venv", "bin", "python3");
+    const python = fs.existsSync(venvPython) ? venvPython : "python3";
     const logDir = path.join(root, "workspace", "logs");
     fs.mkdirSync(logDir, { recursive: true });
     const logPath = path.join(logDir, `orchestrator-${this.sessionId}.log`);

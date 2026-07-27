@@ -33,6 +33,14 @@ export default function WorkflowStages({
   stageStatus,
   onStageClick,
 }: Props) {
+  const stageIndex = (s: Stage) => STAGES.findIndex((x) => x.key === s);
+
+  const isClickable = (stage: Stage) => {
+    if (stage === currentStage) return true;
+    const idx = stageIndex(stage);
+    return STAGES.slice(0, idx).every((s) => stageStatus[s.key] === "completed");
+  };
+
   return (
     <div
       style={{
@@ -48,6 +56,7 @@ export default function WorkflowStages({
         const status = stageStatus[stage];
         const label = stageInfo.label;
         const isActive = stage === currentStage;
+        const clickable = isClickable(stage);
         const colors = STAGE_COLORS[stage];
 
         return (
@@ -57,14 +66,14 @@ export default function WorkflowStages({
           >
             <button
               type="button"
-              onClick={() => onStageClick?.(stage)}
-              disabled={!onStageClick}
+              onClick={() => clickable && onStageClick?.(stage)}
+              disabled={!clickable || !onStageClick}
               style={{
                 padding: "6px 12px",
                 borderRadius: 16,
                 fontSize: 12,
                 fontWeight: isActive ? 700 : 500,
-                cursor: onStageClick ? "pointer" : "default",
+                cursor: clickable ? "pointer" : "not-allowed",
                 whiteSpace: "nowrap",
                 border: "1px solid",
                 borderColor: isActive
@@ -85,15 +94,18 @@ export default function WorkflowStages({
                   : status === "failed"
                   ? "#fee2e2"
                   : "white",
-                color: isActive
-                  ? "white"
-                  : status === "completed"
-                  ? colors.text
-                  : status === "paused"
-                  ? "#92400e"
-                  : status === "failed"
-                  ? "#991b1b"
-                  : "#9ca3af",
+                color: clickable
+                  ? isActive
+                    ? "white"
+                    : status === "completed"
+                    ? colors.text
+                    : status === "paused"
+                    ? "#92400e"
+                    : status === "failed"
+                    ? "#991b1b"
+                    : "#9ca3af"
+                  : "#d1d5db",
+                opacity: clickable ? 1 : 0.55,
                 transition: "all 0.15s",
                 display: "flex",
                 alignItems: "center",
