@@ -14,11 +14,14 @@
 
 **产研工作台**是一个集成了传统项目管理与 AI 自动研发能力的全栈应用。它不仅提供常规的需求池、任务看板、文档协作功能，更核心的是内置了一套 **Multi-Agent 编排引擎** —— 用户只需输入一句话产品想法，AI 即可自动完成需求澄清、PRD 撰写、技术方案设计、前后端代码生成与测试评审的完整研发流程。
 
+### demo
+
 <img src="./1.png" title="产研工作台 1" alt="Fullstack Workbench" width="90%">
 <img src="./2.png" title="产研工作台 2" alt="Fullstack Workbench" width="90%">
 <img src="./3.png" title="产研工作台 3" alt="Fullstack Workbench" width="90%">
 <img src="./4.png" title="产研工作台 4" alt="Fullstack Workbench" width="90%">
 <img src="./5.png" title="产研工作台 5" alt="Fullstack Workbench" width="90%">
+<img src="./6.png" title="产研工作台 6" alt="Fullstack Workbench" width="90%">
 
 ### 核心亮点
 
